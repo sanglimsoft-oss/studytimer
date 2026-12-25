@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import 'package:studytimer_core/studytimer_core.dart';
 
 import '../../core/strings.dart';
@@ -148,31 +149,17 @@ class _Running extends ConsumerWidget {
                 ],
               ],
             ),
-            const SizedBox(height: 32),
-            Text(
-              paused ? '$label · ${context.t('Paused', '일시정지')}' : label,
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
+            const SizedBox(height: SlGap.l),
+            RingGauge(
+              progress: progress ?? 0,
+              child: HeroNumber(
                 clockText(shown),
                 key: const ValueKey('clock'),
-                style: const TextStyle(
-                  fontSize: 88,
-                  fontWeight: FontWeight.w300,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
+                caption: paused
+                    ? '$label · ${context.t('Paused', '일시정지')}'
+                    : label,
               ),
             ),
-            if (progress != null) ...[
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                minHeight: 6,
-                value: progress.clamp(0, 1),
-              ),
-            ],
             if (detail != null) ...[
               const SizedBox(height: 12),
               Text(detail, textAlign: TextAlign.center),

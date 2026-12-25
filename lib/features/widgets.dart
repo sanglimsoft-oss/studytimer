@@ -6,14 +6,20 @@ import '../core/strings.dart';
 class SubjectDot extends StatelessWidget {
   const SubjectDot(this.color, {super.key, this.size = 14});
 
-  final int color;
+  /// Null when the subject is gone.
+  final int? color;
   final double size;
 
   @override
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    decoration: BoxDecoration(color: Color(color), shape: BoxShape.circle),
+    decoration: BoxDecoration(
+      color: color == null
+          ? Theme.of(context).colorScheme.outline
+          : Color(color!),
+      shape: BoxShape.circle,
+    ),
   );
 }
 

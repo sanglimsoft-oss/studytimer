@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 
 import '../../core/strings.dart';
 import '../../state/app_controller.dart';
@@ -49,7 +50,6 @@ class _SessionDoneViewState extends ConsumerState<SessionDoneView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final ranges = ref.read(appProvider.notifier).focusRanges();
     final total = ranges.fold(
       Duration.zero,
@@ -58,21 +58,22 @@ class _SessionDoneViewState extends ConsumerState<SessionDoneView> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(context.t('Study time', '공부 시간')),
-        Text(
+        HeroNumber(
           context.span(total),
           key: const ValueKey('done-total'),
-          style: theme.textTheme.displaySmall?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          caption: context.t('Study time', '공부 시간'),
         ),
         if (ranges.isNotEmpty)
           Text(
             '${context.time(ranges.first.start)} – '
             '${context.time(ranges.last.end)}',
+            textAlign: TextAlign.center,
           )
         else
-          Text(context.t('There is nothing to save.', '저장할 시간이 없습니다.')),
+          Text(
+            context.t('There is nothing to save.', '저장할 시간이 없습니다.'),
+            textAlign: TextAlign.center,
+          ),
         const SizedBox(height: 24),
         SubjectField(
           value: _subjectId,
@@ -84,10 +85,7 @@ class _SessionDoneViewState extends ConsumerState<SessionDoneView> {
           maxLength: 200,
           minLines: 2,
           maxLines: 4,
-          decoration: InputDecoration(
-            labelText: context.t('Memo', '메모'),
-            border: const OutlineInputBorder(),
-          ),
+          decoration: InputDecoration(labelText: context.t('Memo', '메모')),
         ),
         const SizedBox(height: 16),
         FilledButton(

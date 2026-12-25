@@ -110,8 +110,9 @@ class _StatsPageState extends ConsumerState<StatsPage> {
               context.span(stats.total),
               key: const ValueKey('period-total'),
               textAlign: TextAlign.center,
-              style: theme.textTheme.displaySmall?.copyWith(
-                fontWeight: FontWeight.w700,
+              style: theme.textTheme.displayMedium?.copyWith(
+                fontWeight: FontWeight.w200,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
             if (goal != null)
@@ -138,7 +139,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
               for (final entry in subjects)
                 _SubjectBar(
                   name: data.subject(entry.key)?.name ?? '',
-                  color: data.subject(entry.key)?.color ?? 0xFF6D7785,
+                  color: data.subject(entry.key)?.color,
                   time: entry.value,
                   share:
                       entry.value.inMicroseconds /
@@ -162,9 +163,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
               ListTile(
                 key: ValueKey('session-${session.id}'),
                 contentPadding: EdgeInsets.zero,
-                leading: SubjectDot(
-                  data.subject(session.subjectId)?.color ?? 0xFF6D7785,
-                ),
+                leading: SubjectDot(data.subject(session.subjectId)?.color),
                 minLeadingWidth: 16,
                 title: Text(
                   '${data.subject(session.subjectId)?.name ?? ''} · '
@@ -261,7 +260,7 @@ class DayBars extends StatelessWidget {
                                       ? words.narrowWeekdays[date.weekday % 7]
                                       : '${date.day}',
                                   textScaler: TextScaler.noScaling,
-                                  style: const TextStyle(fontSize: 11),
+                                  style: Theme.of(context).textTheme.labelSmall,
                                 ),
                               )
                             : null,
@@ -286,7 +285,7 @@ class _SubjectBar extends StatelessWidget {
   });
 
   final String name;
-  final int color;
+  final int? color;
   final Duration time;
   final double share;
 
@@ -307,7 +306,7 @@ class _SubjectBar extends StatelessWidget {
         LinearProgressIndicator(
           minHeight: 8,
           value: share,
-          color: Color(color),
+          color: color == null ? null : Color(color!),
         ),
       ],
     ),
