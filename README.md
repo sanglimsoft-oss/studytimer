@@ -5,6 +5,10 @@ Open-source app by SanglimSoft for iOS and Android. 한국어 이름: 공부 & �
 Time your study by subject and look back by day, week and month. No ads, no account,
 no network use: everything stays on the device. English and Korean.
 
+| Today | Timer | Statistics |
+|---|---|---|
+| <img src="docs/home.png" width="240" alt="Today's study time and subjects"> | <img src="docs/timer.png" width="240" alt="Timer running for a subject"> | <img src="docs/stats.png" width="240" alt="Weekly totals by day and subject"> |
+
 ## Features
 
 - Subjects with a name and color; archive the ones you no longer use
