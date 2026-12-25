@@ -8,19 +8,29 @@ import '../widgets.dart';
 import 'subject_field.dart';
 
 class SessionEditPage extends ConsumerStatefulWidget {
-  const SessionEditPage({super.key, required this.session});
+  const SessionEditPage({super.key, this.session});
 
-  final Session session;
+  /// Null when adding a record by hand.
+  final Session? session;
 
   @override
   ConsumerState<SessionEditPage> createState() => _SessionEditPageState();
 }
 
 class _SessionEditPageState extends ConsumerState<SessionEditPage> {
-  late final _memo = TextEditingController(text: widget.session.memo);
-  late String _subjectId = widget.session.subjectId;
-  late DateTime _start = widget.session.start.toLocal();
-  late DateTime _end = widget.session.end.toLocal();
+  late final _memo = TextEditingController(text: widget.session?.memo ?? '');
+  late String _subjectId =
+      widget.session?.subjectId ??
+      ref.read(appProvider).subjects.firstWhere((s) => !s.archived).id;
+  late DateTime _end = widget.session?.end.toLocal() ?? _thisMinute();
+  late DateTime _start =
+      widget.session?.start.toLocal() ??
+      _end.subtract(const Duration(hours: 1));
+
+  DateTime _thisMinute() {
+    final now = ref.read(appProvider.notifier).now.toLocal();
+    return DateTime(now.year, now.month, now.day, now.hour, now.minute);
+  }
 
   @override
   void dispose() {
@@ -124,7 +134,9 @@ class _SessionEditPageState extends ConsumerState<SessionEditPage> {
 
   Future<void> _save() async {
     final controller = ref.read(appProvider.notifier);
-    final next = widget.session.copyWith(
+    final old = widget.session;
+    final next = Session(
+      id: old?.id ?? controller.newId(),
       subjectId: _subjectId,
       start: _start,
       end: _end,
@@ -142,7 +154,7 @@ class _SessionEditPageState extends ConsumerState<SessionEditPage> {
       );
       if (!ok || !mounted) return;
     }
-    controller.updateSession(next);
+    old == null ? controller.addSession(next) : controller.updateSession(next);
     Navigator.pop(context);
   }
 
@@ -153,7 +165,7 @@ class _SessionEditPageState extends ConsumerState<SessionEditPage> {
       action: context.t('Delete', '삭제'),
     );
     if (!ok || !mounted) return;
-    ref.read(appProvider.notifier).deleteSession(widget.session.id);
+    ref.read(appProvider.notifier).deleteSession(widget.session!.id);
     Navigator.pop(context);
   }
 
@@ -162,13 +174,18 @@ class _SessionEditPageState extends ConsumerState<SessionEditPage> {
     final problem = _problem(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.t('Edit record', '기록 수정')),
+        title: Text(
+          widget.session == null
+              ? context.t('Add record', '기록 추가')
+              : context.t('Edit record', '기록 수정'),
+        ),
         actions: [
-          IconButton(
-            tooltip: context.t('Delete', '삭제'),
-            icon: const Icon(Icons.delete_outline),
-            onPressed: _delete,
-          ),
+          if (widget.session != null)
+            IconButton(
+              tooltip: context.t('Delete', '삭제'),
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _delete,
+            ),
         ],
       ),
       body: SafeArea(

@@ -80,6 +80,10 @@ class AppController extends Notifier<AppData> {
 
   // Sessions.
 
+  /// Records study the timer did not measure.
+  void addSession(Session session) =>
+      _set(state.copyWith(log: state.log.add(session, allowOverlap: true)));
+
   void updateSession(Session session) =>
       _set(state.copyWith(log: state.log.update(session, allowOverlap: true)));
 

@@ -14,7 +14,7 @@ no network use: everything stays on the device. English and Korean.
 - Subjects with a name and color; archive the ones you no longer use
 - Count up, countdown, or repeating focus / break intervals
 - The timer is computed from timestamps, so it survives the screen turning off or the app being closed
-- A summary with a memo when you finish; edit or delete any record later
+- A summary with a memo when you finish; edit or delete any record later, or add one by hand
 - Totals and bars per day, week and month, by subject
 - Daily goal with a streak count
 - Notifications when a timer or interval ends (permission is asked when you first start a countdown or interval timer, or after your first session).

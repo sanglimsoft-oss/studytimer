@@ -54,6 +54,8 @@ class _StatsPageState extends ConsumerState<StatsPage> {
       Period.month => words.formatMonthYear(_asDate(stats.from)),
     };
     final goal = data.settings.goal;
+    final current = goal == null ? 0 : statistics.currentStreak(_today, goal);
+    final best = goal == null ? 0 : statistics.longestStreak(goal);
     final subjects = stats.bySubject.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     const calendar = DayCalendar.local();
@@ -65,7 +67,22 @@ class _StatsPageState extends ConsumerState<StatsPage> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.t('Statistics', '통계'))),
+      appBar: AppBar(
+        title: Text(context.t('Statistics', '통계')),
+        actions: [
+          IconButton(
+            tooltip: context.t('Add record', '기록 추가'),
+            icon: const Icon(Icons.add),
+            onPressed: data.subjects.any((s) => !s.archived)
+                ? () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SessionEditPage(),
+                    ),
+                  )
+                : null,
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -118,10 +135,8 @@ class _StatsPageState extends ConsumerState<StatsPage> {
             if (goal != null)
               Text(
                 context.t(
-                  'Goal streak: ${statistics.currentStreak(_today, goal)} d '
-                      '(best ${statistics.longestStreak(goal)} d)',
-                  '목표 연속 달성 ${statistics.currentStreak(_today, goal)}일 '
-                      '(최고 ${statistics.longestStreak(goal)}일)',
+                  'Goal streak: $current d (best $best d)',
+                  '목표 연속 달성 $current일 (최고 $best일)',
                 ),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall,
