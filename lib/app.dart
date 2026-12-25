@@ -49,6 +49,10 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      builder: (context, child) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child,
+      ),
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _messenger,
       locale: widget.locale,
