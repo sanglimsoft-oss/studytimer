@@ -2,16 +2,35 @@
 
 Open-source app by SanglimSoft for iOS and Android. 한국어 이름: 공부 & 집중 타이머
 
-**Status:** in development. The app screens are not finished yet.
+Time your study by subject and look back by day, week and month. No ads, no account,
+no network use: everything stays on the device. English and Korean.
+
+## Features
+
+- Subjects with a name and color; archive the ones you no longer use
+- Count up, countdown, or repeating focus / break intervals
+- The timer is computed from timestamps, so it survives the screen turning off or the app being closed
+- A summary with a memo when you finish; edit or delete any record later
+- Totals and bars per day, week and month, by subject
+- Daily goal with a streak count
+- Notifications when a timer or interval ends (permission is asked after your first session).
+  On Android they are scheduled without the exact-alarm permission, so power saving can delay them.
+- CSV export of all records through the system share sheet
+
+## Layout
 
 - `lib/` — the Flutter app
-- `packages/studytimer_core/` — the logic, in pure Dart
+- `packages/studytimer_core/` — timer, log, statistics and CSV logic in pure Dart
 
 ## Build
+
+iOS 15.0 or later. The Android build needs SDK 37.
 
 ```sh
 flutter pub get
 flutter run
+flutter test
+(cd packages/studytimer_core && dart pub get && dart test)
 ```
 
 ## License
