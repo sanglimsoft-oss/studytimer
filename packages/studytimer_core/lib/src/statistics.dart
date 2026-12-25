@@ -127,7 +127,14 @@ final class Statistics {
     return best;
   }
 
-  bool _met(CalendarDate date, Duration goal) => day(date).total >= goal;
+  // Sums the date directly; a streak asks this once per day of history.
+  bool _met(CalendarDate date, Duration goal) {
+    var total = Duration.zero;
+    for (final time in _days[date]?.values ?? const <Duration>[]) {
+      total += time;
+    }
+    return total >= goal;
+  }
 
   static void _checkGoal(Duration goal) {
     if (goal <= Duration.zero) throw ArgumentError.value(goal, 'goal');
