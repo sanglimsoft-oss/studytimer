@@ -122,6 +122,22 @@ class AppController extends Notifier<AppData> {
     if (state.timer != null) return;
     final timer = TimerState.idle(state.settings.plan).start(now);
     _setTimer(ActiveTimer(subjectId, timer));
+    // A timer with an end needs the permission before it runs out.
+    if (timer.plan.mode != TimerMode.countUp) unawaited(_askOnce());
+  }
+
+  /// Asks for notification permission the first time it is of use.
+  Future<void> _askOnce() async {
+    if (!state.settings.alerts || state.settings.askedPermission) return;
+    _set(
+      state.copyWith(settings: state.settings.copyWith(askedPermission: true)),
+    );
+    final granted = await _ask();
+    if (!ref.mounted) return;
+    // Reschedules what was refused before the permission, or turns the
+    // switch off so that it does not promise alerts that never come.
+    updateSettings(state.settings.copyWith(alerts: granted));
+    if (granted) await refreshAlerts();
   }
 
   void pauseTimer() => _move(TimerStatus.running, (t) => t.pause(now));
@@ -190,14 +206,7 @@ class AppController extends Notifier<AppData> {
     final added = log.sessions.length > state.log.sessions.length;
     _set(state.copyWith(log: log, timer: () => null));
     // Ask only after a first session, never before the app proved useful.
-    if (added && state.settings.alerts && !state.settings.askedPermission) {
-      _set(
-        state.copyWith(
-          settings: state.settings.copyWith(askedPermission: true),
-        ),
-      );
-      unawaited(_ask());
-    }
+    if (added) unawaited(_askOnce());
     return goal != null && before < goal && todayTotal() >= goal;
   }
 

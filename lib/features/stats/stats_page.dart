@@ -140,7 +140,9 @@ class _StatsPageState extends ConsumerState<StatsPage> {
                   name: data.subject(entry.key)?.name ?? '',
                   color: data.subject(entry.key)?.color ?? 0xFF6D7785,
                   time: entry.value,
-                  share: entry.value.inSeconds / subjects.first.value.inSeconds,
+                  share:
+                      entry.value.inMicroseconds /
+                      subjects.first.value.inMicroseconds,
                 ),
             ],
             const SizedBox(height: 24),
@@ -225,6 +227,8 @@ class DayBars extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: week ? 4 : 1),
                   child: Column(
+                    // A bar has no width of its own.
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
                         child: FractionallySizedBox(
@@ -234,6 +238,7 @@ class DayBars extends StatelessWidget {
                               : (stats.byDate[date]?.inSeconds ?? 0) /
                                     top.inSeconds,
                           child: ColoredBox(
+                            key: ValueKey('bar-$date'),
                             color:
                                 goal != null &&
                                     (stats.byDate[date] ?? Duration.zero) >=
@@ -249,6 +254,7 @@ class DayBars extends StatelessWidget {
                         // Narrow month columns label every seventh day.
                         child: week || date.day % 7 == 1
                             ? OverflowBox(
+                                minWidth: 0,
                                 maxWidth: 40,
                                 child: Text(
                                   week

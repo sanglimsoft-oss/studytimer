@@ -133,6 +133,8 @@ void main() {
     );
     await tester.pumpWidget(h.app(data));
     await tap(tester, find.byTooltip('Start'));
+    // Asked before the first countdown can run out.
+    expect(h.alerts.asked, 1);
     expect(
       h.alerts.pending.single.at,
       h.now.toUtc().add(const Duration(minutes: 1)),
@@ -182,6 +184,9 @@ void main() {
     Text total() =>
         tester.widget<Text>(find.byKey(const ValueKey('period-total')));
     expect(total().data, '1h 15m');
+    final bar = tester.getSize(find.byKey(const ValueKey('bar-2026-12-22')));
+    expect(bar.width, greaterThan(0));
+    expect(bar.height, greaterThan(0));
 
     final row = find.byKey(const ValueKey('session-b'));
     await tester.scrollUntilVisible(row, 200);

@@ -13,7 +13,7 @@ no network use: everything stays on the device. English and Korean.
 - A summary with a memo when you finish; edit or delete any record later
 - Totals and bars per day, week and month, by subject
 - Daily goal with a streak count
-- Notifications when a timer or interval ends (permission is asked after your first session).
+- Notifications when a timer or interval ends (permission is asked when you first start a countdown or interval timer, or after your first session).
   On Android they are scheduled without the exact-alarm permission, so power saving can delay them.
 - CSV export of all records through the system share sheet
 

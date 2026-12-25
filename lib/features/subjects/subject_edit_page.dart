@@ -46,10 +46,12 @@ class _SubjectEditPageState extends ConsumerState<SubjectEditPage> {
   }
 
   void _save({bool? archived}) {
-    final name = _name.text.trim();
+    final old = widget.subject;
+    var name = _name.text.trim();
+    // Archiving still works with the name field cleared.
+    if (name.isEmpty && archived != null) name = old?.name ?? '';
     if (name.isEmpty) return;
     final controller = ref.read(appProvider.notifier);
-    final old = widget.subject;
     controller.putSubject(
       Subject(
         id: old?.id ?? controller.newId(),
